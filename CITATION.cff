@@ -1,10 +1,25 @@
 cff-version: 1.2.0
 message: "Please cite this analysis and credit the Subaru observers and original reporting program separately."
 type: dataset
-title: "Topspin · Proposed association of Subaru reports H397677 and H397687"
+title: "Topspin: proposed association of Subaru reports H397677 and H397687"
 authors:
   - family-names: Harvey
     given-names: Brandon
-version: "1.0.0"
+version: "1.1.0"
 date-released: 2026-12-14
 repository-code: "https://github.com/sandover/subaru-topspin"
+url: "https://github.com/sandover/subaru-topspin/tree/v1.1.0"
+references:
+  - type: article
+    title: "Third data release of the Hyper Suprime-Cam Subaru Strategic Program"
+    authors:
+      - family-names: Aihara
+        given-names: Hiroaki
+      - name: "HSC Collaboration"
+    journal: "Publications of the Astronomical Society of Japan"
+    volume: 74
+    issue: 2
+    start: 247
+    end: 272
+    year: 2022
+    doi: "10.1093/pasj/psab122"

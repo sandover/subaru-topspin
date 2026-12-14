@@ -19,7 +19,7 @@ fig.subplots_adjust(left=0.035, right=0.965, bottom=0.215, top=0.768, wspace=0.0
 fig.text(
     0.035,
     0.93,
-    "Topspin   /   Five nights in March 2015",
+    "Topspin   /   Shift-and-stack along one trial orbit, March 2015",
     fontsize=19,
     weight="bold",
     color="#122d42",
@@ -27,7 +27,7 @@ fig.text(
 fig.text(
     0.035,
     0.85,
-    "We aligned the Subaru images along one trial orbit. Each circle marks where the moving dot should appear.",
+    "HSC exposures from each night stacked at the orbit's predicted motion. Circles mark the predicted position.",
     fontsize=12,
 )
 with inputs() as archive, open("measurements.csv", "w") as table:
@@ -81,14 +81,15 @@ with inputs() as archive, open("measurements.csv", "w") as table:
         ax.add_patch(Circle((0, 0), 0.65, color="#66f9da", fill=False, lw=1.2))
         ax.set_xticks([])
         ax.set_yticks([])
-        ax.set_title(f"Mar {d}  ·  {kind}", fontsize=11, weight="bold", color="#143449")
-        ax.set_xlabel(f"Score   {assessment['score']:.2f}", fontsize=12)
+        label = {18: "H397677", 20: "H397687"}.get(d, "search")
+        ax.set_title(f"{d} Mar  ·  {label}", fontsize=11, weight="bold", color="#143449")
+        ax.set_xlabel(f"S/N   {assessment['score']:.2f}", fontsize=12)
         for spine in ax.spines.values():
             spine.set_visible(False)
 fig.text(
     0.035,
     0.042,
-    "Light gray marks missing data. Each square spans 6 arcseconds. A new night needs a score above 5 and independent evidence of motion.",
+    "Light gray: missing data. Each panel spans 6″. Counting a new night requires S/N above 5 and separate evidence of motion.",
     fontsize=10.5,
 )
 fig.text(

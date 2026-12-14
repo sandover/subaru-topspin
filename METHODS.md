@@ -1,8 +1,36 @@
-# Reproduce Topspin
+# Methods and reproduction
+
+## Files
+
+Each script runs from the repository root and writes one output there. The offline replay needs only the files in `data/`. The other scripts need the Subaru PDR3 warps described under "Reproduction from the Subaru images".
+
+| Script | Output | Needs the archive |
+|---|---|---|
+| `predict.py` | [forecast.json](forecast.json): 546 ranging orbits and their sky positions at all 18 exposures | No |
+| `measure.py` | [scores.json](scores.json): matched-filter S/N on each night for the trial orbits | No (uses the npz maps) |
+| `controls.py` | [controls.json](controls.json): patch-pairing controls for 16 and 22 March | No |
+| `picture.py` | [topspin.png](topspin.png) and [measurements.csv](measurements.csv) | No |
+| `replay.py` | Reruns the four scripts above in a temporary directory and checks the results | No |
+| `inject.py` | [injections.json](injections.json): artificial-source recovery | Yes |
+| `validation/validate.py` | [validation/results.json](validation/results.json): per-night track fits, held-out frame, six-position refit | Yes |
+| `validation/compare.py` | [data/cerati-v5.json](data/cerati-v5.json): comparison with the OrbitSift catalog (printed to standard output) | No (needs the arXiv source) |
+
+The `data/` folder holds the inputs:
+
+* `positions.csv`: the six MPC positions, the only astrometry in the orbit fit.
+* `mpc.json`: the MPC observation-status response from 14 December 2026.
+* `observer.json`: barycentric observer vectors for station T09.
+* `visits.json`: hashes, midpoints, exposure times, seeing and flux scales for the 18 exposures.
+* `catalog.json`: the screen against MPC Distant and Unusual orbits.
+* `cerati-v5.json`: the comparison with the OrbitSift catalog supplement (arXiv:2611.14330v5).
+* `cutouts.txt`: the PDR3 cutout request.
+* `marchDD.npz`: five files of float32 background-subtracted, matched-filtered maps, weights and WCS headers, 7.6 MB in total, derived from HSC PDR3 data.
+
+I made `observer.json`, `catalog.json` and `mpc.json` with tools outside this repository, so those files can be checked but not rebuilt here.
 
 ## Offline replay
 
-Run from the repository root with Python 3.11 or later. The replay needs no archive account or network after dependency installation.
+Use Python 3.11 or later. After you install the dependencies, the replay needs no archive account or network.
 
 ```sh
 python3 -m venv .venv
@@ -11,7 +39,7 @@ python -m pip install -r requirements.txt
 python replay.py
 ```
 
-The replay rebuilds [546 paths](forecast.json) from [six positions](data/positions.csv), projects them onto five sets of derived image maps, repeats the controls and redraws the figure in a temporary directory. It checks the sky coordinates to 0.0000001 degree and the numerical scores to rounding tolerance. It checks control counts exactly. To keep a fresh figure and tables, run these commands in a working copy.
+The replay checks the sky positions in `forecast.json` to 1e-7 degree, the scores in `scores.json` to rounding tolerance, and the counts in `controls.json` exactly. It does not check `measurements.csv`, `injections.json` or `validation/results.json`. To keep fresh outputs, run the four scripts in a working copy:
 
 ```sh
 python predict.py
@@ -20,27 +48,34 @@ python controls.py
 python picture.py
 ```
 
-The files named marchDD.npz contain float32 maps of filtered light and weights plus celestial coordinate headers. The offline test starts after background removal. The archive test below starts from the calibrated image pixels.
+## Orbit fit
 
-## What the orbit fit measures
+I used statistical ranging on the six reported positions. The grid samples topocentric distance from 34 to 51.75 au in 0.25 au steps and radial velocity from −0.003 to +0.003 au/day in 0.0005 au/day steps. At each node I iterate the transverse position and velocity to fit the positions, correcting for light travel time, and keep bound orbits. The `radial_sample` field gives radial velocity in units of 0.001 au/day. State vectors are equatorial, barycentric, in au and au/day at MJD 57099.39486761087 TDB.
 
-Each trial starts from the same six reported positions. We sample observer ranges from 34 to 51.75 au at quarter-au intervals and initial radial speeds from −0.003 to +0.003 au per day at 0.0005 steps. We iterate small transverse corrections to position and velocity, accounting for the time light takes to reach Subaru. We retain bound forward examples. The radial_sample field uses thousandths of an au per day. The state vectors use equatorial barycentric au and au/day at MJD 57099.39486761087 TDB.
+The 546 retained orbits span 38 to 50 au and all fit the six positions to 0.121–0.123″ rms. Eccentricity ranges from 0.01 to 0.9996, perihelion from 0.6 to 42 au and inclination from 8° to 89°. The grid assigns no relative likelihood to these orbits.
 
-[Observer vectors](data/observer.json) give the first six observation times followed by the [18 FITS midpoints](data/visits.json). We added the T09 observatory displacement to Earth's location from JPL DE440s. We approximate Solar System gravity with one mass at the barycenter. This short arc cannot establish a unique orbit. The grid samples plausible paths without assigning odds to them.
+`observer.json` lists the six report times followed by the 18 exposure midpoints. I added the T09 topocentric offset to the geocenter from JPL DE440s. The propagation treats Solar System gravity as a single mass at the barycenter.
 
-## Which images support the association?
+## Image scores
 
-We exclude masked pixels except source detection flags. At each pixel we subtract the median of at least three usable same-filter reference images from other dates. We match the source profile to the seeing and its motion over the exposure. We require half the profile weight to survive in at least three exposures. The median absolute deviation of the filtered light sets the noise scale. Neighboring pixels share noise.
+I mask flagged pixels, except source-detection flags. At each pixel I subtract the median of at least three usable same-filter reference images from other dates. I then convolve with the seeing profile, trailed by the motion during the exposure, and require half the profile weight to survive in at least three exposures. The noise scale is 1.4826 times the median absolute deviation of the filtered map. Neighboring pixels share noise, so S/N values do not follow Gaussian tail probabilities, and the threshold of five is a convention with no calibrated false-alarm rate. A night's score is the sum of its exposure scores divided by the square root of their number.
 
-[The main test](scores.json) selects a path on March 16 and evaluates it on March 22, then swaps dates. The illustration uses the maximum sum across both dates divided by √2. Its score of 6.14 describes a retrospective search. The individual nights still fall below five. Earlier searches informed the choice of dates and the forward model. We also explored a backward fit that linked these reports to January 2017. Its predictions missed the March 16 and 22 peaks.
+`scores.json` uses trial orbit 68, the orbit with the highest combined 16 and 22 March score. That combined score is (4.82 + 3.86)/√2 = 6.14. It comes from a retrospective search, and earlier searches informed the choice of dates and the forward model, so it carries look-elsewhere freedom. The `cross` entries select an orbit on one date and evaluate it on the other.
 
-[The controls](controls.json) use 612 nearby March 16 patches and 338 March 22 patches with full grid coverage. All 338 of the 206,856 pairings that match the combined score reuse one March 16 patch. Requiring a high score on both nights gives two matches to the best weaker-night score. These overlapping patches cannot measure the chance of a false association across the original survey.
+## Controls
 
-[The separate motion check](validation/results.json) uses only the three reported visits per night to adjust each track near the median grid forecast. It compares motion with a stationary point and reversed motion. A fit to the six remeasured centers with range and radial velocity near a 39.89 au example gives a 0.078″ root-mean-square miss. This model predicts light in visit 24344 at 4.70 noise units. The March 20 fit alone gives 4.93. We had seen the image in previous work. This is a fit exclusion, not a blind observation.
+* **Single-night controls** (`controls` and `as_high` in `scores.json` and `validation/results.json`) shift the forecast to nearby sky positions on one night and count positions that score at least as high. Counts differ by night and test because each position needs complete coverage in every exposure.
+* **Patch-pairing controls** (`controls.json`) pair 612 nearby patches on 16 March with 338 on 22 March, giving 206,856 pairs, and search each pair over the full orbit grid. All 338 pairs that reach the combined score of 6.14 share one 16 March patch. Requiring both nights to reach the best weaker-night score, 3.92, leaves two pairs, again sharing one 16 March patch. These overlapping patches test this field only and cannot give a false-association rate for the survey.
 
-## Start from the Subaru images
+## Per-night tracks and the held-out frame
 
-Use the [Subaru PDR3 archive](https://hsc-release.mtk.nao.ac.jp/doc/index.php/data-access__pdr3/) with a registered account. Upload [cutouts.txt](data/cutouts.txt) in order, including its header. Request Deep and UltraDeep revised single-visit warps, image, mask and variance. Keep the archive layout with row numbers 2–6. The original download also contained unrelated rows after these five. The programs ignore those rows. Run in a fresh copy since the reduction overwrites derived maps.
+`validation/validate.py` fits a linear track to the three reported exposures on each night, starting from the median grid forecast, and compares it with a stationary source and with reversed motion. Its scores use a different background filter from the figure. Visit 24344, between the second and third reported exposures on 20 March, is excluded from every fit. The 20 March track predicts S/N 4.93 there, with 2 of 516 controls as high. A refit of all six remeasured centers, with distance and radial velocity near the 39.89 au trial, gives 0.078″ rms and predicts S/N 4.70 at visit 24344, with 3 of 516 controls as high. I had seen the image in earlier work. In `measurements.csv` the `role` column marks the night, so visit 24344 appears as `Original` with the reported exposures.
+
+I have not estimated the chance that an unrelated object of similar brightness falls inside the predicted 20 March region.
+
+## Reproduction from the Subaru images
+
+Use the [Subaru PDR3 archive](https://hsc-release.mtk.nao.ac.jp/doc/index.php/data-access__pdr3/) with a registered account. Upload [cutouts.txt](data/cutouts.txt) unchanged, header included. Request Deep and UltraDeep revised single-visit warps, with image, mask and variance planes. The scripts expect the archive's own layout, in which the five cutout rows appear as rows 2 to 6; they ignore any other rows. The reduction overwrites the npz maps, so run it in a fresh copy.
 
 ```sh
 python predict.py
@@ -51,4 +86,4 @@ python inject.py /path/to/warps.tar
 python validation/validate.py /path/to/warps.tar
 ```
 
-The visit table records image hashes, exposure times, seeing and flux scales. [Artificial sources](injections.json) test sensitivity at known locations on nearby sky. They cannot establish a survey discovery rate. [Measurements](measurements.csv) gives forecast coordinates and scores. Only [positions.csv](data/positions.csv) supplies astrometry to the initial orbit fit.
+`inject.py` plants artificial trails at known positions on nearby sky to measure sensitivity in these images; a survey detection efficiency would need a wider test.
