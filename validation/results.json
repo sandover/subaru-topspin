@@ -1,0 +1,267 @@
+{
+  "march18": {
+    "reference_warps": 21,
+    "forecast_velocity_east_north_arcsec_per_hour": [
+      -2.518573502741423,
+      1.1910685585366565
+    ],
+    "fitted_velocity_east_north_arcsec_per_hour": [
+      -2.562600408973695,
+      1.1163543123211994
+    ],
+    "raw_fitted_velocity_east_north_arcsec_per_hour": [
+      -2.562595330969106,
+      1.1169040815593334
+    ],
+    "fitted_offset_east_north_arcsec": [
+      0.1599282562471751,
+      -0.17089349715497804
+    ],
+    "score_exact": 8.822355943952726,
+    "score_fit": 11.067570110072285,
+    "score_static": 2.6110564023002545,
+    "score_reverse": 2.864166452889759,
+    "score_raw_fit": 10.061438950897603,
+    "score_grid": 8.822355943952726,
+    "exact_controls_as_high": 1,
+    "exact_controls": 673,
+    "grid_controls_as_high": 12,
+    "grid_controls": 648,
+    "measurements": [
+      {
+        "visit": 23680,
+        "utc": "2015-03-18T09:27:29.146",
+        "fits_sha256": "5c70ef993a84fd033a1cf45c522b4d99c25fa2d6ada54c7dd130907da72b4d8b",
+        "orbit_ra_dec": [
+          151.195307835,
+          2.963138794
+        ],
+        "orbit_score": 5.36087365849026,
+        "track_prediction_score": 7.114782334674268,
+        "raw_at_orbit_score": 5.0306066592522685,
+        "centroid_ra_dec": [
+          151.19536158581136,
+          2.9631070329524465
+        ],
+        "centroid_minus_orbit_arcsec": [
+          0.1932442071832403,
+          -0.1143397712095151
+        ],
+        "centroid_score": 7.1148093604639175
+      },
+      {
+        "visit": 23710,
+        "utc": "2015-03-18T10:22:31.865",
+        "fits_sha256": "5a11e37ebf4f82c0f8daa65a2211c20f4d7064d44f1ee7d4347d01b42d960102",
+        "orbit_ra_dec": [
+          151.1946648665,
+          2.963442357
+        ],
+        "orbit_score": 4.879491965719433,
+        "track_prediction_score": 6.117071368493435,
+        "raw_at_orbit_score": 4.397776142854266,
+        "centroid_ra_dec": [
+          151.19470738612762,
+          2.9633866573583236
+        ],
+        "centroid_minus_orbit_arcsec": [
+          0.1528659617624652,
+          -0.20051871002984
+        ],
+        "centroid_score": 6.174351831393222
+      },
+      {
+        "visit": 23722,
+        "utc": "2015-03-18T10:48:38.721",
+        "fits_sha256": "23ac8244edc184d466cda57c948ad80742e3c10f90fb1ec837a6421a5b756fac",
+        "orbit_ra_dec": [
+          151.19436031700002,
+          2.963586316
+        ],
+        "orbit_score": 5.040399335338421,
+        "track_prediction_score": 5.92385979055568,
+        "raw_at_orbit_score": 4.599119799052977,
+        "centroid_ra_dec": [
+          151.1943802867892,
+          2.963526470641099
+        ],
+        "centroid_minus_orbit_arcsec": [
+          0.07179509330936669,
+          -0.2154432920656646
+        ],
+        "centroid_score": 5.998235460295221
+      }
+    ]
+  },
+  "march20": {
+    "reference_warps": 33,
+    "forecast_velocity_east_north_arcsec_per_hour": [
+      -2.468544703969622,
+      1.187171059136638
+    ],
+    "fitted_velocity_east_north_arcsec_per_hour": [
+      -2.4713070255223313,
+      1.2410991343420719
+    ],
+    "raw_fitted_velocity_east_north_arcsec_per_hour": [
+      -2.4856850639163413,
+      1.2411070618679076
+    ],
+    "fitted_offset_east_north_arcsec": [
+      0.12864709142208272,
+      -0.0013169303503701713
+    ],
+    "score_exact": 6.57718209257356,
+    "score_fit": 7.743005100280197,
+    "score_static": 1.8575895643076095,
+    "score_reverse": 1.4232918012986613,
+    "score_raw_fit": 6.94018358308529,
+    "score_grid": 6.57718209257356,
+    "exact_controls_as_high": 3,
+    "exact_controls": 571,
+    "grid_controls_as_high": 23,
+    "grid_controls": 534,
+    "measurements": [
+      {
+        "visit": 24324,
+        "utc": "2015-03-20T08:12:18.541",
+        "fits_sha256": "d1dd95d448a4d9b2e7c583cdc3b1ec0d0fb10af522bbe08e57205ab6c241e10f",
+        "orbit_ra_dec": [
+          151.16350152799998,
+          2.978588959
+        ],
+        "orbit_score": 4.586759207605157,
+        "track_prediction_score": 5.111333688421899,
+        "raw_at_orbit_score": 3.8229447985862244,
+        "centroid_ra_dec": [
+          151.1635376870724,
+          2.978581290473196
+        ],
+        "centroid_minus_orbit_arcsec": [
+          0.12999680034916633,
+          -0.027606696482429527
+        ],
+        "centroid_score": 5.111338697835643
+      },
+      {
+        "visit": 24336,
+        "utc": "2015-03-20T08:35:10.650",
+        "fits_sha256": "f1507f9c80e86370c2430246b98943f17dab943c84d3f97adddfca3b99bc8b48",
+        "orbit_ra_dec": [
+          151.1632397665,
+          2.978714678
+        ],
+        "orbit_score": 3.2962125928767807,
+        "track_prediction_score": 3.956517837008518,
+        "raw_at_orbit_score": 2.8569681178144433,
+        "centroid_ra_dec": [
+          151.16330401937944,
+          2.9786744812527126
+        ],
+        "centroid_minus_orbit_arcsec": [
+          0.23099784453724775,
+          -0.14470829019064269
+        ],
+        "centroid_score": 4.246131555879041
+      },
+      {
+        "visit": 24352,
+        "utc": "2015-03-20T09:17:12.046",
+        "fits_sha256": "f6a16415dc21381da922e304e8d32c05e18732615a6cb548797d50198e706108",
+        "orbit_ra_dec": [
+          151.1627589025,
+          2.97894562
+        ],
+        "orbit_score": 3.473389700274987,
+        "track_prediction_score": 4.316918544670399,
+        "raw_at_orbit_score": 3.3436664277287234,
+        "centroid_ra_dec": [
+          151.1627899064097,
+          2.9789541546196987
+        ],
+        "centroid_minus_orbit_arcsec": [
+          0.11146325071421057,
+          0.03072463087629984
+        ],
+        "centroid_score": 4.337381861448509
+      },
+      {
+        "visit": 24344,
+        "utc": "2015-03-20T08:56:13.042",
+        "fits_sha256": "55dba1063433abbf9c05b8730b55025670d2ef240b4944b49f71fbbfa96d11b4",
+        "orbit_ra_dec": [
+          151.1629989735,
+          2.978830317
+        ],
+        "orbit_score": 4.0651891506765985,
+        "track_prediction_score": 4.93170463136205,
+        "raw_at_orbit_score": 3.522435918798652,
+        "prediction_ra_dec": [
+          151.16303456948208,
+          2.978833610060055
+        ],
+        "fixed_orbit_rank": [
+          5,
+          515
+        ],
+        "own_night_prediction_rank": [
+          2,
+          516
+        ]
+      }
+    ]
+  },
+  "same_translation_search_grid": {
+    "as_high": 0,
+    "controls": 477,
+    "thresholds": [
+      8.822355943952726,
+      6.57718209257356
+    ]
+  },
+  "same_translation_exact": {
+    "as_high": 0,
+    "controls": 531,
+    "thresholds": [
+      8.822355943952726,
+      6.57718209257356
+    ]
+  },
+  "independent_patch_search_grid": {
+    "as_high": 276,
+    "controls": 346032
+  },
+  "bound_orbit_refit": {
+    "au": 39.891533125397565,
+    "speed_ratio": 0.8670413760398504,
+    "inc_deg": 8.282709133052059,
+    "eccentricity": 0.503521549316459,
+    "perihelion_au": 39.891528803723794,
+    "state": [
+      -35.12010160912035,
+      18.808877191968694,
+      2.034457381513288,
+      -0.0015400987586268082,
+      -0.0027602409588544903,
+      -0.0010849587197610982
+    ],
+    "rms_arcsec": 0.07801540550040406,
+    "per_visit_arcsec": [
+      0.07909866833271116,
+      0.028481793731830476,
+      0.07447448075466354,
+      0.03520510614934846,
+      0.12195365571574945,
+      0.08827268626854451
+    ],
+    "held_out_ra_dec": [
+      151.16304239871423,
+      2.9788173124849835
+    ],
+    "held_out_score": 4.704290712951844,
+    "held_out_rank": [
+      3,
+      516
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "march16": 612,
+  "march22": 338,
+  "pairs": 206856,
+  "combined_score": 6.135151,
+  "as_high": 338,
+  "patches_high": [
+    1,
+    338
+  ],
+  "weaker_night": 3.923655,
+  "as_high_both": 2,
+  "patches_both": [
+    1,
+    2
+  ]
+}

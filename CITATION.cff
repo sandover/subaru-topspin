@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this analysis and credit the Subaru observers and original reporting program separately."
+type: dataset
+title: "Topspin · Proposed association of Subaru reports H397677 and H397687"
+authors:
+  - family-names: Harvey
+    given-names: Brandon
+version: "1.0.0"
+date-released: 2026-12-14
+repository-code: "https://github.com/sandover/subaru-topspin"

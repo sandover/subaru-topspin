@@ -1,0 +1,52 @@
+{
+  "source": "https://arxiv.org/src/2611.14330v5",
+  "sha256": "34de7c151c9596cd71f24e74710b4dc7bb868bb607805d7be36a7e594bd9368e",
+  "files": 23,
+  "measurements": 3316,
+  "identifiers": 140,
+  "subaru_measurements": 5,
+  "targets": [
+    {
+      "label": "H397677",
+      "utc": "2015-03-18T09:27:29.376000+00:00",
+      "same_day_rows": 0,
+      "nearest_same_day": null,
+      "matches": []
+    },
+    {
+      "label": "H397677",
+      "utc": "2015-03-18T10:22:31.584000+00:00",
+      "same_day_rows": 0,
+      "nearest_same_day": null,
+      "matches": []
+    },
+    {
+      "label": "H397677",
+      "utc": "2015-03-18T10:48:38.880000+00:00",
+      "same_day_rows": 0,
+      "nearest_same_day": null,
+      "matches": []
+    },
+    {
+      "label": "H397687",
+      "utc": "2015-03-20T08:12:18.432000+00:00",
+      "same_day_rows": 0,
+      "nearest_same_day": null,
+      "matches": []
+    },
+    {
+      "label": "H397687",
+      "utc": "2015-03-20T08:35:10.464000+00:00",
+      "same_day_rows": 0,
+      "nearest_same_day": null,
+      "matches": []
+    },
+    {
+      "label": "H397687",
+      "utc": "2015-03-20T09:17:11.616000+00:00",
+      "same_day_rows": 0,
+      "nearest_same_day": null,
+      "matches": []
+    }
+  ]
+}

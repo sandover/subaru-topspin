@@ -1,0 +1,74 @@
+[
+  {
+    "iau_desig": null,
+    "input_type": "trkSub",
+    "obs80": "     H397677*4C2015 03 18.39409 10 04 46.87 +02 57 47.3          25.7 r1     T09",
+    "obsid": "LmAMAO000000GYJo01000000E",
+    "obssubid": null,
+    "ref": null,
+    "status": "I",
+    "status_decoded": "     H397677*4C2015 03 18.39409 10 04 46.87 +02 57 47.3          25.7 r1     T09 (LmAMAO000000GYJo01000000E) has been placed in the Isolated Tracklet File (ITF).",
+    "submission_block_id": "2025-01-11T23:40:12.000_0000GYJo_01",
+    "submission_id": "2025-01-11T23:40:12.000_0000GYJo"
+  },
+  {
+    "iau_desig": null,
+    "input_type": "trkSub",
+    "obs80": "     H397677 4C2015 03 18.43231 10 04 46.72 +02 57 48.3          25.7 r1     T09",
+    "obsid": "LmAMAO000000GYJo01000000F",
+    "obssubid": null,
+    "ref": null,
+    "status": "I",
+    "status_decoded": "     H397677 4C2015 03 18.43231 10 04 46.72 +02 57 48.3          25.7 r1     T09 (LmAMAO000000GYJo01000000F) has been placed in the Isolated Tracklet File (ITF).",
+    "submission_block_id": "2025-01-11T23:40:12.000_0000GYJo_01",
+    "submission_id": "2025-01-11T23:40:12.000_0000GYJo"
+  },
+  {
+    "iau_desig": null,
+    "input_type": "trkSub",
+    "obs80": "     H397677 4C2015 03 18.45045 10 04 46.65 +02 57 49.0          26.0 r1     T09",
+    "obsid": "LmAMAO000000GYJo01000000G",
+    "obssubid": null,
+    "ref": null,
+    "status": "I",
+    "status_decoded": "     H397677 4C2015 03 18.45045 10 04 46.65 +02 57 49.0          26.0 r1     T09 (LmAMAO000000GYJo01000000G) has been placed in the Isolated Tracklet File (ITF).",
+    "submission_block_id": "2025-01-11T23:40:12.000_0000GYJo_01",
+    "submission_id": "2025-01-11T23:40:12.000_0000GYJo"
+  },
+  {
+    "iau_desig": null,
+    "input_type": "trkSub",
+    "obs80": "     H397687*4C2015 03 20.34188 10 04 39.24 +02 58 43.0          26.2 i1     T09",
+    "obsid": "LmAMIO010000GYJp01000000E",
+    "obssubid": null,
+    "ref": null,
+    "status": "I",
+    "status_decoded": "     H397687*4C2015 03 20.34188 10 04 39.24 +02 58 43.0          26.2 i1     T09 (LmAMIO010000GYJp01000000E) has been placed in the Isolated Tracklet File (ITF).",
+    "submission_block_id": "2025-01-11T23:48:28.001_0000GYJp_01",
+    "submission_id": "2025-01-11T23:48:28.001_0000GYJp"
+  },
+  {
+    "iau_desig": null,
+    "input_type": "trkSub",
+    "obs80": "     H397687 4C2015 03 20.35776 10 04 39.18 +02 58 43.5          26.6 i1     T09",
+    "obsid": "LmAMIO010000GYJp01000000F",
+    "obssubid": null,
+    "ref": null,
+    "status": "I",
+    "status_decoded": "     H397687 4C2015 03 20.35776 10 04 39.18 +02 58 43.5          26.6 i1     T09 (LmAMIO010000GYJp01000000F) has been placed in the Isolated Tracklet File (ITF).",
+    "submission_block_id": "2025-01-11T23:48:28.001_0000GYJp_01",
+    "submission_id": "2025-01-11T23:48:28.001_0000GYJp"
+  },
+  {
+    "iau_desig": null,
+    "input_type": "trkSub",
+    "obs80": "     H397687 4C2015 03 20.38694 10 04 39.06 +02 58 44.0          26.4 i1     T09",
+    "obsid": "LmAMIO010000GYJp01000000G",
+    "obssubid": null,
+    "ref": null,
+    "status": "I",
+    "status_decoded": "     H397687 4C2015 03 20.38694 10 04 39.06 +02 58 44.0          26.4 i1     T09 (LmAMIO010000GYJp01000000G) has been placed in the Isolated Tracklet File (ITF).",
+    "submission_block_id": "2025-01-11T23:48:28.001_0000GYJp_01",
+    "submission_id": "2025-01-11T23:48:28.001_0000GYJp"
+  }
+]
