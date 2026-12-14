@@ -36,3 +36,9 @@ Visit **24344** falls between the second and third reported exposures on 20 Marc
 The Subaru team took the images. Seitaro Urakawa's COIAS program submitted both tracklets to the Minor Planet Center. I proposed the link and ran the orbit, image and catalog tests, using OpenAI Codex for archive searches, software, analysis and writing.
 
 On 14 December 2026 the [MPC](data/mpc.json) listed all six measurements as isolated. No nominal orbit among [52,951 in the MPC Distant and Unusual files](data/catalog.json) passes within half a degree, though an uncertain orbit or an earlier report could still explain these observations. Topspin is a working name; discovery status and priority remain open.
+
+## Credit and reuse
+
+Please [cite Brandon Harvey](CITATION.cff) for the proposed link between H397677 and H397687 and the tests on March 16 and 22. Credit the original observers, reporting teams and data providers separately.
+
+© 2026 Brandon Harvey. I license my code under [MIT](LICENSE) and my original text, figures and tables under [CC BY 4.0](LICENSE-CC-BY-4.0.txt). When sharing that content, credit me, link to [this repository](https://github.com/sandover/subaru-topspin) and the [license](https://creativecommons.org/licenses/by/4.0/), and indicate any changes. Third-party images, catalog records and other source materials retain their own terms.
