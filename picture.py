@@ -19,7 +19,7 @@ fig.subplots_adjust(left=0.035, right=0.965, bottom=0.215, top=0.768, wspace=0.0
 fig.text(
     0.035,
     0.93,
-    "Topspin   /   Shift-and-stack along one trial orbit, March 2015",
+    "Two reported nights and three searches   /   March 2015",
     fontsize=19,
     weight="bold",
     color="#122d42",
@@ -27,7 +27,7 @@ fig.text(
 fig.text(
     0.035,
     0.85,
-    "HSC exposures from each night stacked at the orbit's predicted motion. Circles mark the predicted position.",
+    "Subaru HSC   /   One trial orbit   •   North up, east left   •   Each field spans 6″",
     fontsize=12,
 )
 with inputs() as archive, open("measurements.csv", "w") as table:
@@ -78,18 +78,29 @@ with inputs() as archive, open("measurements.csv", "w") as table:
             vmin=-2.5,
             vmax=8,
         )
-        ax.add_patch(Circle((0, 0), 0.65, color="#66f9da", fill=False, lw=1.2))
+
         ax.set_xticks([])
         ax.set_yticks([])
-        label = {18: "H397677", 20: "H397687"}.get(d, "search")
-        ax.set_title(f"{d} Mar  ·  {label}", fontsize=11, weight="bold", color="#143449")
+        label = {
+            18: "r · Report",
+            20: "i · Report",
+            16: "z · Test",
+            22: "NB0921 · Test",
+            25: "NB0921 · Test",
+        }[d]
+        ax.set_title(
+            f"{d} Mar  ·  {label}",
+            fontsize=11,
+            weight="bold",
+            color="#006857" if d in (18, 20) else "#704020",
+        )
         ax.set_xlabel(f"S/N   {assessment['score']:.2f}", fontsize=12)
         for spine in ax.spines.values():
             spine.set_visible(False)
 fig.text(
     0.035,
     0.042,
-    "Light gray: missing data. Each panel spans 6″. Counting a new night requires S/N above 5 and separate evidence of motion.",
+    "Gray marks missing data. Only March 18 and 20 supply positions for this fit.",
     fontsize=10.5,
 )
 fig.text(
@@ -98,4 +109,7 @@ fig.text(
     "Subaru HSC-SSP PDR3   /   NAOJ / HSC Collaboration     •     Analysis by Brandon Harvey",
     fontsize=8,
 )
+fig.savefig("unmarked.png", dpi=165)
+for ax in axes:
+    ax.add_patch(Circle((0, 0), 0.65, color="#66f9da", fill=False, lw=1.2))
 fig.savefig("topspin.png", dpi=165)

@@ -2,11 +2,26 @@
 
 **Brandon Harvey · 14 December 2026 · Proposed association for independent review**
 
-I propose that **H397677 and H397687**, isolated tracklets that Subaru Hyper Suprime-Cam recorded on 18 and 20 March 2015, belong to one object beyond Neptune. One bound orbit fits all six reported positions to 0.12″ rms, close to the rounding precision of the MPC positions. Statistical ranging finds such orbits at every distance from 38 to 50 au, with the same residuals. Two nights leave the eccentricity unconstrained.
+I propose that **H397677 and H397687**, two short sequences of positions that Subaru Hyper Suprime-Cam recorded on 18 and 20 March 2015, belong to one object beyond Neptune. One bound orbit fits all six reported positions to 0.12″ root mean square error, close to the rounding precision of the MPC positions. Sampling possible distances and velocities gives fits at every distance from 38 to 50 au, with the same residuals. Two nights leave the eccentricity unconstrained.
 
 ![Subaru images shift-and-stacked along one trial orbit, with bright centers on 18 and 20 March and weaker light on 16 and 22 March](topspin.png)
 
-Image data © NAOJ / HSC Collaboration. Scores are matched-filter signal-to-noise ratios with a median-absolute-deviation noise estimate. These scores are not probabilities. The figure stacks along one trial orbit, so its S/N values differ from the exact-orbit values in the table below.
+[View without rings](unmarked.png) · Image data © NAOJ / HSC Collaboration. Scores are matched-filter signal-to-noise ratios with a median-absolute-deviation noise estimate. These scores are not probabilities. The figure stacks along one trial orbit, so its S/N values differ from the exact-orbit values in the table below.
+
+[Download fit positions](astrometry/primary.psv) · [Check the evidence](REVIEW.md) · [Plan a follow-up](FOLLOWUP.md)
+
+## Independent verification
+
+Use Python 3.13 from the repository root. After installation the check runs offline.
+
+```sh
+python3.13 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python verify.py
+```
+
+About six seconds. Look for 546 trial orbits, agreement on the scores and control counts, and four pairs in the unshifted field. The replay uses saved maps. Timings come from one local run. The check verifies [input hashes](SHA256SUMS) and leaves the original detector measurements untouched.
 
 [Six reported positions](data/positions.csv) · [Scores for 18 exposures](measurements.csv) · [Methods, files and reproduction](METHODS.md) · [Sources and credit](CREDIT.md)
 
@@ -25,9 +40,9 @@ Visit **24344** falls between the second and third reported exposures on 20 Marc
 
 ## Tests and caveats
 
-* **Chance pairing.** Two unrelated objects with similar rates could produce the same fit. I have not estimated how many unrelated objects at this brightness would fall inside the predicted 20 March region.
-* **Colour.** The reported magnitudes imply r−i ≈ −0.5, bluer than any known trans-Neptunian object. COIAS photometry near the detection limit may err by several tenths of a magnitude.
-* **Precovery on 16 and 22 March.** These nights used the z and NB0921 narrowband filters. Artificial sources at magnitude 25.5 reach S/N 5 in 78 of 100 trials on 16 March and 9 of 65 on 22 March. The best 16 March orbit predicts S/N 3.86 on 22 March, and the reverse test gives 4.67. Both fall below the conventional threshold of five, and I had inspected both dates before.
+* **Chance pairing.** Two unrelated objects with similar rates could produce the same fit. In a [local motion comparison](REVIEW.md), four of 60 pairs passed. Shifting the second night gave a match in 10 of 10,000 trials. These small samples cannot establish the probability of a chance pairing.
+* **Colour.** The reported magnitudes imply r−i ≈ −0.5, an unusually blue color that needs independent photometry. COIAS photometry near the detection limit may err by several tenths of a magnitude.
+* **Precovery on 16 and 22 March.** These nights used the z broadband and NB0921 narrowband filters. Artificial sources at magnitude 25.5 reach S/N 5 in 78 of 100 trials on 16 March and 9 of 65 on 22 March. The best 16 March orbit predicts S/N 3.86 on 22 March, and the reverse test gives 4.67. Both fall below the conventional threshold of five, and I had inspected both dates before.
 * **25 March.** Three usable NB0921 exposures give S/N 1.93; artificial sources at magnitude 25.5 reach S/N 5 in 4 of 80 trials.
 * **Orbit.** The two leading trial orbits disagree on whether the object approaches or recedes from the Sun. A deep sequence on another date would separate them.
 
