@@ -15,7 +15,7 @@ trial = result["selection"]
 y, x = np.mgrid[-3:3:151j, -3:3:151j]
 offsets = np.c_[x.ravel(), y.ravel()] / 0.168
 fig, axes = plt.subplots(1, 5, figsize=(13, 4), facecolor="#f8f7f4")
-fig.subplots_adjust(left=0.035, right=0.965, bottom=0.215, top=0.768, wspace=0.065)
+fig.subplots_adjust(left=0.035, right=0.965, bottom=0.26, top=0.768, wspace=0.065)
 fig.text(
     0.035,
     0.93,
@@ -37,6 +37,9 @@ with inputs() as archive, open("measurements.csv", "w") as table:
             "visit",
             "utc",
             "role",
+            "original_report",
+            "in_primary_fit",
+            "used_at_stack_center",
             "forecast_ra_deg",
             "forecast_dec_deg",
             "score",
@@ -55,14 +58,35 @@ with inputs() as archive, open("measurements.csv", "w") as table:
         )
         panel = combine(values[:, 0], values[:, 1]).reshape(x.shape)
         assert np.isclose(panel[75, 75], assessment["score"], atol=1e-5)
-        kind = {18: "Original", 20: "Original", 25: "Follow-up"}.get(d, "Candidate")
+        reports = {
+            23680: "H397677",
+            23710: "H397677",
+            23722: "H397677",
+            24324: "H397687",
+            24336: "H397687",
+            24352: "H397687",
+        }
         for i, k in enumerate(s["indices"]):
             ok = np.isfinite(s["ind"][i, trial, 0])
+            visit = visits[k]["visit"]
+            report = reports.get(visit, "")
+            kind = (
+                "Original"
+                if report
+                else "Held out"
+                if visit == 24344
+                else "Follow-up"
+                if d == 25
+                else "Candidate"
+            )
             writer.writerow(
                 [
                     visits[k]["visit"],
                     visits[k]["utc"],
                     kind,
+                    report,
+                    bool(report),
+                    bool(ok and np.isfinite(s["weight"][i, trial, 0])),
                     *paths[trial, k],
                     round(s["ind"][i, trial, 0], 3) if ok else "",
                     round(s["weight"][i, trial, 0], 4) if ok else "",
@@ -99,13 +123,13 @@ with inputs() as archive, open("measurements.csv", "w") as table:
             spine.set_visible(False)
 fig.text(
     0.035,
-    0.042,
+    0.071,
     "Gray marks missing data. Only March 18 and 20 supply positions for this fit.",
     fontsize=10.5,
 )
 fig.text(
     0.035,
-    0.004,
+    0.027,
     "Subaru HSC-SSP PDR3   /   NAOJ / HSC Collaboration     •     Analysis by Brandon Harvey",
     fontsize=8,
 )

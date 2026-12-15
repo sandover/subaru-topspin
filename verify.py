@@ -14,3 +14,6 @@ for line in Path("SHA256SUMS").read_text().splitlines():
 
 for script in ("replay.py", "neighbors.py"):
     subprocess.run([sys.executable, script], check=True)
+
+from check_tables import check as check_exports
+check_exports()

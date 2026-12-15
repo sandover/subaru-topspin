@@ -38,6 +38,28 @@ with tempfile.TemporaryDirectory() as tmp:
             check=True,
             env=dict(os.environ, MPLBACKEND="Agg"),
         )
+    import csv
+
+    for directory in (root, work):
+        rows = list(csv.DictReader((directory / "measurements.csv").open()))
+        assert len(rows) == len({r["visit"] for r in rows}) == 18
+        by_visit = {int(r["visit"]): r for r in rows}
+        assert {v for v, r in by_visit.items() if r["in_primary_fit"] == "True"} == {
+            23680,
+            23710,
+            23722,
+            24324,
+            24336,
+            24352,
+        }
+        assert (
+            by_visit[24344]["role"] == "Held out"
+            and not by_visit[24344]["original_report"]
+        )
+        assert by_visit[24344]["used_at_stack_center"] == "True"
+        assert all(
+            bool(r["original_report"]) == (r["in_primary_fit"] == "True") for r in rows
+        )
     for name in ["scores.json", "controls.json"]:
         check(
             json.loads((work / name).read_text()), json.loads((root / name).read_text())

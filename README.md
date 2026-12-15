@@ -1,8 +1,10 @@
-# Topspin: one distant object in two Subaru reports
+# Topspin · Could two Subaru reports trace one distant object?
 
 **Brandon Harvey · 14 December 2026 · Proposed association for independent review**
 
-I propose that **H397677 and H397687**, two short sequences of positions that Subaru Hyper Suprime-Cam recorded on 18 and 20 March 2015, belong to one object beyond Neptune. One bound orbit fits all six reported positions to 0.12″ root mean square error, close to the rounding precision of the MPC positions. Sampling possible distances and velocities gives fits at every distance from 38 to 50 au, with the same residuals. Two nights leave the eccentricity unconstrained.
+I propose that **H397677 and H397687**, two short sequences of positions that Subaru Hyper Suprime-Cam recorded on 18 and 20 March 2015, belong to one object beyond Neptune. One bound orbit fits all six reported positions to 0.12″ root mean square error, using the rounded MPC positions. Sampling possible distances and velocities gives fits at every distance from 38 to 50 au, with the same residuals. Two nights leave the eccentricity unconstrained.
+
+**Only two nights supply astrometry.** The leading alternative is two unrelated objects moving at similar rates. Four of 60 local pairs passed the rate screen. [Visit 24344](measurements.csv) tests the March 20 track and contributes to the picture. It adds no position to the orbit.
 
 ![Subaru images shift-and-stacked along one trial orbit, with bright centers on 18 and 20 March and weaker light on 16 and 22 March](topspin.png)
 
